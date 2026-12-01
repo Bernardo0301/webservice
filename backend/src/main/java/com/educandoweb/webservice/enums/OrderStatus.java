@@ -1,5 +1,6 @@
 package com.educandoweb.webservice.enums;
 
+
 public enum OrderStatus {
 
     
@@ -11,12 +12,23 @@ public enum OrderStatus {
 
     private final String status;
 
-        OrderStatus(String status){
+        private OrderStatus(String status){
             this.status = status;
         }
 
         public String getStatus(){
             return status;
+        }
+
+        public static OrderStatus valueOfStatus(String status){
+            for (OrderStatus value : OrderStatus.values()){
+                if (value.getStatus().equalsIgnoreCase(status)){
+                    return value;
+                }
+            }
+
+            throw new IllegalArgumentException("Invalid Order Status");
+            
         }
 
 }
