@@ -7,6 +7,9 @@ export interface User{
     name: string;
     email: string;
     phone: string;
+    status: UserStatus;
+    createdAt: string;
+    updatedAt: string;
     password?: string;
 }
 
@@ -16,7 +19,7 @@ export type CreateUserDTO = Omit<User, 'id'|'createdAt'|'updatedAt'|'status'> &{
 }
 
 //Atualizar dados de Usuario (Parcial, id nao atualiza)
-export type UpdateUserDTO =  Partial<Omit<User, 'id' | 'createdAt' | 'updatedAt'>>;
+export type UpdateUserDTO =  Partial<Omit<User, 'id' | 'createdAt' | 'updatedAt' | 'password'>>;
 
 // Espelha exatamente o objeto 
 export interface SpringPage<T> {
