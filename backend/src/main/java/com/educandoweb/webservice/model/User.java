@@ -16,6 +16,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 @Entity
 @Table(name = "tb_user")
@@ -37,6 +39,7 @@ public class User implements Serializable{
     @Enumerated(EnumType.STRING)
     private UserStatus status = UserStatus.ACTIVE;
 
+    
     @Column(updatable = false) private Instant createdAt;
     private Instant updatedAt;
     
@@ -55,6 +58,19 @@ public class User implements Serializable{
         this.email = email;
         this.phone = phone;
         this.password = password;
+    }
+
+    //Callbacks de ciclo de vida JPA (Auditoria automática)
+    @PrePersist
+    private void prePersist(){
+        Instant now = Instant.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    @PreUpdate 
+    private void preUpdate() {
+        this.updatedAt = Instant.now();
     }
 
     //Getters e Setters
