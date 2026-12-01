@@ -1,4 +1,4 @@
-export interface StandartError{
+export interface StandardError{
     timestamp: string;
     status: number;
     error: string;
