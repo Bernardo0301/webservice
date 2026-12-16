@@ -30,5 +30,9 @@ public class UserService {
 
     public Page<User> findAllPaged(Pageable pageable) {
     return repository.findAll(pageable);
-}
+    }
+
+    public User insert(User obj){
+        return repository.save(obj);
+    }
 }
