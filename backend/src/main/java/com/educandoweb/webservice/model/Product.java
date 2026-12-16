@@ -2,6 +2,7 @@ package com.educandoweb.webservice.model;
 
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Table;
 import jakarta.persistence.Entity;
@@ -11,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -34,6 +36,9 @@ public class Product implements Serializable {
     inverseJoinColumns = @JoinColumn (name = "category_id")) //definir FK de outra entidade
     private Set<Category> categories = new HashSet<>();
     
+    @OneToMany(mappedBy = "id.product")
+    private Set<OrderItem> items = new HashSet<>();
+
     public Product(){
     }
 
@@ -90,6 +95,16 @@ public class Product implements Serializable {
         return categories;
     }
 
+    @JsonIgnore
+    public Set<Order> getOrders(){
+        Set<Order> set = new HashSet<>();
+        for(OrderItem x : items){
+            set.add(x.getOrder());
+        }
+        return set;
+    }
+
+    //hashcode & equals
     @Override
     public int hashCode() {
         final int prime = 31;
