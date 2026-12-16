@@ -54,6 +54,16 @@ public class Order implements Serializable {
     @OneToOne(mappedBy = "order", cascade = CascadeType.ALL) //mapeando para ter o mesmo ID
     private Payment payment;
 
+    //metodos
+    public Double getTotal(){
+        double sum = 0.0;
+        for (OrderItem x : items){
+            sum += x.getSubTotal();
+        }
+
+        return sum;
+    }
+
     //construtor
     public Order() {
     }

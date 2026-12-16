@@ -13,16 +13,22 @@ import jakarta.persistence.Table;
 public class OrderItem implements Serializable{
     private static final long serialVersionUID = 1L;
 
+    //metodos
     @EmbeddedId 
     private OrderItemPK id = new OrderItemPK();
 
     private Integer quantity;
     private Double price;
 
-    public OrderItem() {
-
+    public Double getSubTotal(){
+        return price * quantity;
     }
+
+    
     //constructor
+    public OrderItem() {
+    }
+
     public OrderItem(Order order, Product product,Integer quantity, Double price) {
         super();
         id.setOrder(order);
