@@ -1,5 +1,5 @@
 package com.educandoweb.webservice.config;
-
+/* 
 import java.time.Instant;
 import java.util.Arrays;
 
@@ -23,7 +23,9 @@ import com.educandoweb.webservice.repository.UserRepository;
 
 @Configuration
 @Profile("test")
+
 public class TestConfig implements CommandLineRunner {
+
 
     @Autowired
     private UserRepository userRepository;
@@ -91,3 +93,7 @@ public class TestConfig implements CommandLineRunner {
         orderRepository.save(o1);
     }
 }
+
+-> Codigo comentado que será apagado após a tranferencia pro Postgre
+
+*/ 
