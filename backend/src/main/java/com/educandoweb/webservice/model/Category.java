@@ -3,6 +3,7 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -60,6 +61,7 @@ public class Category implements Serializable {    //Serializable
         this.name = name;
     }
 
+    @JsonIgnore
     public Set<Product> getProducts(){
         return products;
     }
