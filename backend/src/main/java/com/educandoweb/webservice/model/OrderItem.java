@@ -4,100 +4,50 @@ import java.io.Serializable;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Entity 
-@Table(name = "tb_order_item")
-public class OrderItem implements Serializable{
+@Entity
+@Table(
+    name = "tb_order_item",
+    uniqueConstraints = @UniqueConstraint(columnNames = {"order_id", "product_id"})
+)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
+public class OrderItem implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    //metodos
-    @EmbeddedId 
-    private OrderItemPK id = new OrderItemPK();
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @JsonIgnore
+    @ManyToOne
+    @JoinColumn(name = "order_id", nullable = false)
+    private Order order;
+
+    @ManyToOne
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
 
     private Integer quantity;
     private Double price;
 
-    public Double getSubTotal(){
+    public Double getSubTotal() {
         return price * quantity;
     }
-
-    
-    //constructor
-    public OrderItem() {
-    }
-
-    public OrderItem(Order order, Product product,Integer quantity, Double price) {
-        super();
-        id.setOrder(order);
-        id.setProduct(product);
-        this.quantity = quantity;
-        this.price = price;
-    }
-
-    //getters and setters
-    public void setOrder(Order order){
-        id.setOrder(order);
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    @JsonIgnore
-    public Order getOrder(){
-        return id.getOrder();
-    }
-
-    public void setProduct(Product product){
-        id.setProduct(product);
-    }
-
-     public Product getProduct(){
-        return id.getProduct();
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public Double getPrice() {
-        return price;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    //hascode and equals  
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((id == null) ? 0 : id.hashCode());
-        return result;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
-            return false;
-        if (getClass() != obj.getClass())
-            return false;
-        OrderItem other = (OrderItem) obj;
-        if (id == null) {
-            if (other.id != null)
-                return false;
-        } else if (!id.equals(other.id))
-            return false;
-        return true;
-    }
-
-    
-
-    
 }
