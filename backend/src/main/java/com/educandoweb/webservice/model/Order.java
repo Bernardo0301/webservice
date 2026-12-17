@@ -42,7 +42,7 @@ public class Order implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private Instant moment;
 
     @ManyToOne
@@ -58,9 +58,11 @@ public class Order implements Serializable {
 
     @Setter(AccessLevel.NONE)
     @Column(updatable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private Instant createdAt;
 
     @Setter(AccessLevel.NONE)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private Instant updatedAt;
 
     @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)

@@ -22,6 +22,7 @@ import lombok.Setter;
 @Table(name = "tb_category")
 @Getter
 @Setter
+@AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class Category implements Serializable {

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.educandoweb.webservice.enums.UserStatus;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -55,9 +56,11 @@ public class User implements Serializable {
 
     @Setter(AccessLevel.NONE)
     @Column(updatable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private Instant createdAt;
 
     @Setter(AccessLevel.NONE)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private Instant updatedAt;
 
     @PrePersist
