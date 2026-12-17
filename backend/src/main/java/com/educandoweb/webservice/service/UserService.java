@@ -1,12 +1,19 @@
 package com.educandoweb.webservice.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.educandoweb.webservice.exception.ConflictException;
+import com.educandoweb.webservice.exception.NotFoundException;
+
 
 import com.educandoweb.webservice.repository.UserRepository;
+
+import jakarta.persistence.EntityNotFoundException;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -25,7 +32,7 @@ public class UserService {
 
     public User findById(Long id){
         Optional <User> obj = repository.findById(id);
-        return obj.get();
+        return obj.orElseThrow(() -> new NotFoundException("Usuário não encontrado. Id: " + id));
     }
 
     public Page<User> findAllPaged(Pageable pageable) {
@@ -38,13 +45,24 @@ public class UserService {
     }
     
     public void delete(Long id) {
-        repository.deleteById(id);
+        if (!repository.existsById(id)) {
+            throw new NotFoundException("Usuário não encontrado. Id: " + id);
+        }
+        try {
+            repository.deleteById(id);
+        } catch (DataIntegrityViolationException e) {
+            throw new ConflictException("Não é possível excluir o usuário, pois ele possui pedidos vinculados.");
+        }
     }
 
-    public User update(Long id, User obj){
-        User entity = repository.getReferenceById(id);
-        updateData(entity, obj);
-        return repository.save(entity);
+    public User update(Long id, User obj) {
+        try {
+            User entity = repository.getReferenceById(id);
+            updateData(entity, obj);
+            return repository.save(entity);
+        } catch (EntityNotFoundException e) {
+            throw new NotFoundException("Usuário não encontrado. Id: " + id);
+        }
     }
 
     private void  updateData(User entity, User obj){
